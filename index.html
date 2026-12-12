@@ -13,7 +13,7 @@
 <meta property="og:type" content="product">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Great+Vibes&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Great+Vibes&family=Jost:wght@400;500;600;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, confident, few words; the product and motion do the talking.
    IDEA: a late-night espresso bar: black box, gold foil, sachets spilling out, a ticking gold stopwatch.
@@ -119,6 +119,18 @@ html.lp-shot .lp-sticky,html.lp-shot .lp-progress{display:none!important}
   [data-split] .w>span{transform:none}
 }
 
+/* Arabic: Tajawal body, Amiri display, Aref Ruqaa script; no letter-spacing or italics in Arabic */
+html[lang=ar] body,html[lang=ar] body *{font-family:Tajawal,system-ui,sans-serif!important;letter-spacing:0!important;font-style:normal!important}
+html[lang=ar] :is(h1,h2,h3,h4,.brand b,.ribbon,.st-copy .for,.plan .amt,.fan-copy b,.tile b,details.faq summary,.strip .track,.lp-sticky .t b,footer .flogo b,.price b){font-family:Amiri,Georgia,serif!important}
+html[lang=ar] .script{font-family:"Aref Ruqaa",serif!important;font-size:clamp(26px,2.6vw,36px)}
+html[lang=ar] h1{line-height:1.25!important}html[lang=ar] h2{line-height:1.3}
+html[dir=rtl] .lp-progress,html[dir=rtl] .steps::before{transform-origin:100% 50%}
+html[dir=rtl] svg text{direction:ltr}
+.marquee .track,.bigword{direction:ltr}
+html[dir=rtl] .marquee .track>span,html[dir=rtl] .bigword span{direction:rtl}
+.lang{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--gold2);font:600 15px Jost,Tajawal,sans-serif;cursor:pointer;transition:background .3s}
+.lang:hover{background:rgba(227,176,75,.14)}.lang:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.nav-end{display:flex;align-items:center;gap:10px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -146,7 +158,8 @@ html.lp-shot .lp-sticky,html.lp-shot .lp-progress{display:none!important}
     <span><b>Luqmani Herbs</b><small>DUBAI · SINCE 1996</small></span>
   </a>
   <div class="nav-links"><a href="#roots">Inside</a><a href="#stamina">Stamina</a><a href="#ritual">Ritual</a><a href="#why">Why us</a><a href="#bundles">Bundles</a><a href="#faq">FAQ</a></div>
-  <a class="btn btn-gold btn-sheen wa" href="https://luqmaniherbs.com/product/triple-root-coffee/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cart"/></svg><span>Buy now</span></a>
+  <div class="nav-end"><button class="lang" id="langBtn" type="button" lang="ar" aria-label="عرض الصفحة بالعربية">عربي</button>
+  <a class="btn btn-gold btn-sheen wa" href="https://luqmaniherbs.com/product/triple-root-coffee/"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cart"/></svg><span>Buy now</span></a></div>
 </nav>
 
 <!-- HERO: sachets pop out of the box -->
@@ -638,7 +651,7 @@ html.lp-shot .draw *{stroke-dashoffset:0!important}
 
 <!-- FAQ -->
 <style>
-.faqs{max-width:780px;margin:44px auto 0;text-align:left}
+.faqs{max-width:780px;margin:44px auto 0;text-align:start}
 details.faq{border-bottom:1px solid var(--line)}
 details.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 4px;font:600 19px/1.3 "Playfair Display",serif;min-height:44px}
 details.faq summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -975,6 +988,64 @@ footer .fine{max-width:1240px;margin:36px auto 0;padding-top:20px;border-top:1px
     const id = a.getAttribute('href').slice(1), t = id && document.getElementById(id);
     if (t) { e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
   });
+}
+
+</script>
+<script>
+{
+  // EN <-> AR: swaps every text node and label, flips the page to RTL, remembers the choice.
+  // Open straight in Arabic with #ar (artifact link) or ?lang=ar (hosted link).
+  const AR = {"Luqmani Herbs": "لقماني للأعشاب", "DUBAI · SINCE 1996": "دبي · منذ 1996", "Inside": "المكونات", "Stamina": "القدرة", "Ritual": "التحضير", "Why us": "لماذا نحن", "Bundles": "العروض", "FAQ": "الأسئلة", "Buy now": "اشترِ الآن", "TIMING & STAMINA FOR MEN": "التوقيت والتحمل للرجال", "Black Maca, Korean Ginseng and Tongkat Ali, in a rich roasted coffee.": "ماكا السوداء والجينسنغ الكوري وتونكات علي، في قهوة محمّصة غنية.", "from": "من", "AED 15": "15 درهم", "bundles from": "العروض من", "AED 345": "345 درهم", "AED 180": "180 درهم", "AED 495": "495 درهم", "Shop now": "تسوّق الآن", "See bundles": "شاهد العروض", "100% natural blend": "خلطة طبيعية 100%", "15 sachets a box": "15 كيسًا في العلبة", "Free UAE delivery on every box": "توصيل مجاني داخل الإمارات لكل علبة", "Triple Root Coffee box with sachets orbiting around it": "علبة قهوة تريبل روت تدور حولها الأكياس", "MACA · GINSENG · TONGKAT ALI · COFFEE ·": "ماكا · جينسنغ · تونكات علي · قهوة · ماكا · جينسنغ · تونكات علي · قهوة ·", "Black Maca": "ماكا السوداء", "Korean Ginseng": "الجينسنغ الكوري", "Tongkat Ali": "تونكات علي", "2 Boxes AED 345": "علبتان بـ 345 درهم", "3 Boxes AED 495": "3 علب بـ 495 درهم", "Free UAE Delivery": "توصيل مجاني في الإمارات", "Money-back Guarantee": "ضمان استرداد المال", "Maca · Ginseng · Tongkat Ali · Coffee · Maca · Ginseng · Tongkat Ali": "ماكا · جينسنغ · تونكات علي · قهوة · ماكا · جينسنغ · تونكات علي", "What's inside": "ما بداخلها", "Three roots & real coffee": "ثلاثة جذور وقهوة حقيقية", "PERU": "بيرو", "KOREA": "كوريا", "MEN'S ROOT": "جذر الرجال", "Roasted Coffee": "قهوة محمّصة", "RICH & SMOOTH": "غنية وناعمة", "60 min": "60 دقيقة", "Timing & Stamina": "التوقيت والتحمل", "for Men": "للرجال", "Feel more confident. Perform longer.": "ثقة أكبر. أداء أطول.", "One cup. 60 minutes. Feel the difference.": "كوب واحد. 60 دقيقة. اشعر بالفرق.", "Drive": "الدافع", "Endurance": "التحمل", "Confidence": "الثقة", "For adult men. Herbs traditionally used in men's wellness; results vary.": "للرجال البالغين. أعشاب تُستخدم تقليديًا لصحة الرجل، والنتائج تختلف.", "The ritual": "طريقة التحضير", "One cup, four steps": "كوب واحد، أربع خطوات", "One": "أولًا", "Two": "ثانيًا", "Three": "ثالثًا", "Four": "رابعًا", "Tear a sachet": "افتح الكيس", "Add hot water": "أضف ماءً ساخنًا", "Stir & sip": "حرّك واستمتع", "60 minutes": "60 دقيقة", "Inside every box": "في كل علبة", "15 sachets. 15 cups.": "15 كيسًا. 15 كوبًا.", "sachets a box": "كيسًا في العلبة", "sachet, 1 cup": "كيس لكل كوب", "roots in every cup": "جذور في كل كوب", "Made for men": "صُنعت للرجال", "Fuel for the whole day": "طاقة تدوم طوال اليوم", "Energy": "الطاقة", "Focus": "التركيز", "Herbs that may help support energy, stamina and vitality. Individual experience varies.": "أعشاب قد تساعد في دعم الطاقة والتحمل والحيوية. تختلف التجربة من شخص لآخر.", "Up close": "عن قرب", "Black, gold & bold": "أسود، ذهبي وجريء", "Your daily cup": "كوبك اليومي", "Grab & go sachets": "أكياس سهلة الحمل", "The box": "العلبة", "Why choose us": "لماذا تختارنا", "Certified purity. Guaranteed quality.": "نقاء معتمد. جودة مضمونة.", "LAB TESTED · NATURAL 100% · LAB TESTED ·": "مختبَر معمليًا · طبيعي 100% · مختبَر معمليًا ·", "Lab tested": "مختبَر معمليًا", "Natural blend, tested for quality.": "خلطة طبيعية مختبرة للجودة.", "100% NATURAL · PURITY GUARANTEED · 100% NATURAL ·": "طبيعي 100% · نقاء مضمون · طبيعي 100% ·", "100% natural": "طبيعي 100%", "Purity guaranteed, or your money back.*": "نقاء مضمون، أو نعيد لك أموالك.*", "MONEY BACK · GUARANTEED · MONEY BACK ·": "استرداد المال · مضمون · استرداد المال ·", "Money-back guarantee": "ضمان استرداد المال", "Order with complete confidence.*": "اطلب بكل ثقة.*", "PREMIUM QUALITY · GUARANTEED · PREMIUM QUALITY ·": "جودة فاخرة · مضمونة · جودة فاخرة ·", "Premium quality": "جودة فاخرة", "Guaranteed by Luqmani Herbs.": "بضمان لقماني للأعشاب.", "CERTIFIED · QUALITY MANAGEMENT · CERTIFIED ·": "معتمد · إدارة الجودة · معتمد ·", "Certified quality management.": "نظام إدارة جودة معتمد.", "CERTIFIED · FOOD SAFETY · CERTIFIED ·": "معتمد · سلامة الغذاء · معتمد ·", "Certified food safety management.": "نظام سلامة غذاء معتمد.", "*Money-back guarantee subject to Luqmani Herbs guarantee terms.": "*ضمان استرداد المال وفق شروط الضمان لدى لقماني للأعشاب.", "Order now": "اطلب الآن", "Pick your pack": "اختر عبوتك", "Single sachet": "كيس واحد", "1 cup · try it": "كوب واحد · جرّبه", "Free delivery on orders over AED 150": "توصيل مجاني للطلبات فوق 150 درهم", "Buy 1 sachet": "اشترِ كيسًا واحدًا", "1 Box": "علبة واحدة", "15 sachets": "15 كيسًا", "Free UAE delivery": "توصيل مجاني داخل الإمارات", "Buy 1 box": "اشترِ علبة", "Bundle of 2": "عرض العلبتين", "2 boxes · 30 sachets": "علبتان · 30 كيسًا", "Save AED 15": "وفّر 15 درهم", "Buy 2 boxes": "اشترِ علبتين", "BEST VALUE": "الأفضل قيمة", "Bundle of 3": "عرض 3 علب", "3 boxes · 45 sachets": "3 علب · 45 كيسًا", "Save AED 45": "وفّر 45 درهم", "Buy 3 boxes": "اشترِ 3 علب", "Money-back guarantee*": "ضمان استرداد المال*", "Free delivery across the UAE": "توصيل مجاني في جميع أنحاء الإمارات", "GMP & ISO certified manufacturing": "تصنيع معتمد وفق GMP و ISO", "Quick answers": "إجابات سريعة", "Good to know": "معلومات تهمّك", "How do I use it?": "كيف أستخدمه؟", "Add one sachet to a cup of hot water and stir well. For best use, enjoy it about 60 minutes before your desired activity.": "أضف كيسًا واحدًا إلى كوب من الماء الساخن وحرّك جيدًا. للحصول على أفضل نتيجة، تناوله قبل النشاط المطلوب بحوالي 60 دقيقة.", "What's inside?": "ما مكوناته؟", "Black Maca from Peru, Korean Ginseng, Tongkat Ali and roasted coffee. No artificial ingredients.": "ماكا السوداء من بيرو، والجينسنغ الكوري، وتونكات علي، وقهوة محمّصة. بدون مكونات صناعية.", "What's in each bundle?": "ماذا يتضمن كل عرض؟", "Each box has 15 sachets. The bundle of 2 is two boxes (AED 345) and the bundle of 3 is three boxes (AED 495). You can also try a single sachet for AED 15.": "تحتوي كل علبة على 15 كيسًا. عرض العلبتين يضم علبتين (345 درهم)، وعرض الثلاث علب يضم ثلاث علب (495 درهم). ويمكنك أيضًا تجربة كيس واحد بـ 15 درهم.", "Is delivery free?": "هل التوصيل مجاني؟", "Yes. Every box and bundle ships free across the UAE. Single sachets ship free on orders over AED 150.": "نعم. كل علبة وكل عرض يُشحن مجانًا داخل الإمارات. والأكياس المفردة تُشحن مجانًا للطلبات فوق 150 درهم.", "How do I order?": "كيف أطلب؟", "Tap any Buy button to open Triple Root Coffee on the Luqmani Herbs store, pick your pack and check out.": "اضغط على أي زر شراء لفتح قهوة تريبل روت في متجر لقماني للأعشاب، ثم اختر عبوتك وأكمل الطلب.", "Who should check first?": "من يجب أن يستشير طبيبه أولًا؟", "For adult men only. It contains caffeine and herbal extracts. If you have a heart condition, high blood pressure or take any medication, ask your doctor before use.": "للرجال البالغين فقط. يحتوي على الكافيين ومستخلصات عشبية. إذا كنت تعاني من مشكلة في القلب أو ارتفاع ضغط الدم أو تتناول أي دواء، استشر طبيبك قبل الاستخدام.", "Your first cup": "كوبك الأول", "is one click away": "على بُعد نقرة واحدة", "Free delivery across the UAE on every box & bundle": "توصيل مجاني في جميع أنحاء الإمارات لكل علبة وعرض", "Natural wellness from Deira, Dubai, since 1996.": "عافية طبيعية من ديرة، دبي، منذ 1996.", "Visit": "زورونا", "Shop #6, Mohammad Hassan Al Shaikh Building, Naif Road, Deira-Al Murar, Dubai": "محل رقم 6، بناية محمد حسن الشيخ، شارع نايف، ديرة - المرر، دبي", "Contact": "تواصل معنا", "Call +971 55 519 2114": "اتصل بنا: ‎+971 55 519 2114", "*Money-back guarantee subject to Luqmani Herbs guarantee terms. Triple Root Coffee is a food product, not a medicine; it is not intended to diagnose, treat, cure or prevent any disease. Individual experience varies. Contains caffeine. For adults only. ©": "*ضمان استرداد المال وفق شروط الضمان لدى لقماني للأعشاب. قهوة تريبل روت منتج غذائي وليست دواءً، ولا يُقصد بها تشخيص أي مرض أو علاجه أو الشفاء منه أو الوقاية منه. تختلف التجربة من شخص لآخر. تحتوي على الكافيين. للبالغين فقط. ©", "Luqmani Herbs.": "لقماني للأعشاب.", "Triple Root Coffee": "قهوة تريبل روت", "from AED 15": "من 15 درهم", "Order": "اطلب", "Luqmani Herbs website": "موقع لقماني للأعشاب", "Luqmani Herbal Medicine logo": "شعار لقماني للأعشاب الطبية", "Three roots. One cup.": "ثلاثة جذور. كوب واحد.", "Black Maca, Korean Ginseng, Tongkat Ali, 2 boxes AED 345, 3 boxes AED 495, free UAE delivery, money-back guarantee": "ماكا السوداء، الجينسنغ الكوري، تونكات علي، علبتان بـ 345 درهم، 3 علب بـ 495 درهم، توصيل مجاني في الإمارات، ضمان استرداد المال", "A Triple Root Coffee sachet": "كيس قهوة تريبل روت", "Fifteen sachets fanning out of a Triple Root Coffee box": "خمسة عشر كيسًا تخرج من علبة قهوة تريبل روت", "Triple Root Coffee box under a spotlight with its reflection": "علبة قهوة تريبل روت تحت الإضاءة مع انعكاسها", "Product photos": "صور المنتج", "Triple Root Coffee box and sachet on a stone slab beside a cup of coffee": "علبة وكيس قهوة تريبل روت على حجر بجانب فنجان قهوة", "Triple Root Coffee sachets spread on a wooden table with coffee beans": "أكياس قهوة تريبل روت على طاولة خشبية مع حبوب القهوة", "Triple Root Coffee on a round podium": "قهوة تريبل روت على منصة دائرية", "Previous photo": "الصورة السابقة", "Next photo": "الصورة التالية", "One Triple Root Coffee sachet": "كيس واحد من قهوة تريبل روت", "One box of Triple Root Coffee": "علبة واحدة من قهوة تريبل روت", "Two boxes of Triple Root Coffee": "علبتان من قهوة تريبل روت", "Three boxes of Triple Root Coffee": "ثلاث علب من قهوة تريبل روت", "Order Triple Root Coffee": "اطلب قهوة تريبل روت", "Quick order": "طلب سريع", "Triple Root Coffee box with a sachet in front": "علبة قهوة تريبل روت وأمامها كيس"};
+  const norm = t => t.replace(/\s+/g, ' ').trim();
+  const orig = new Map(), attrs = new Map(), root = document.documentElement, btn = document.getElementById('langBtn');
+  const h1 = document.querySelector('h1[data-split]'), h1en = h1 ? h1.getAttribute('aria-label') : '';
+  const desc = document.querySelector('meta[name=description]');
+  const META = { en: [document.title, desc.content], ar: ['قهوة تريبل روت | لقماني للأعشاب', 'قهوة تريبل روت من لقماني للأعشاب: ماكا السوداء والجينسنغ الكوري وتونكات علي في قهوة محمّصة. توصيل مجاني داخل الإمارات للعلب والعروض.'] };
+  const split = (h, text) => {
+    h.setAttribute('aria-label', text); h.textContent = '';
+    text.split(/\s+/).forEach((w, i) => { const o = document.createElement('span'); o.className = 'w'; o.setAttribute('aria-hidden', 'true'); const sp = document.createElement('span'); sp.textContent = w; sp.style.setProperty('--i', i); o.append(sp); h.append(o, ' '); });
+  };
+  const apply = lang => {
+    const ar = lang === 'ar';
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const el = n.parentElement;
+      if (!el || el.closest('script,style,[data-split],#langBtn')) continue;
+      if (!orig.has(n)) orig.set(n, n.nodeValue);
+      const en = orig.get(n), key = norm(en);
+      n.nodeValue = ar && AR[key] ? en.replace(key, AR[key]) : en;
+    }
+    for (const el of document.querySelectorAll('[alt],[aria-label]')) {
+      if (el === btn || el === h1) continue;
+      let m = attrs.get(el); if (!m) attrs.set(el, m = {});
+      for (const a of ['alt', 'aria-label']) {
+        if (!el.hasAttribute(a)) continue;
+        if (!(a in m)) m[a] = el.getAttribute(a);
+        const v = norm(m[a]); el.setAttribute(a, ar && AR[v] ? AR[v] : m[a]);
+      }
+    }
+    if (h1) split(h1, ar ? AR[norm(h1en)] || h1en : h1en);
+    root.lang = ar ? 'ar' : 'en'; root.dir = ar ? 'rtl' : 'ltr';
+    [document.title, desc.content] = META[ar ? 'ar' : 'en'];
+    btn.textContent = ar ? 'English' : 'عربي';
+    btn.lang = ar ? 'en' : 'ar';
+    btn.setAttribute('aria-label', ar ? 'View this page in English' : 'عرض الصفحة بالعربية');
+    try { localStorage.setItem('lp-lang', lang); } catch (e) {}
+    dispatchEvent(new Event('resize'));
+  };
+  let lang = 'en';
+  try { lang = localStorage.getItem('lp-lang') || 'en'; } catch (e) {}
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'ar' || q === 'en') lang = q;
+  if (location.hash === '#ar' || location.hash === '#en') lang = location.hash.slice(1);
+  if (lang === 'ar') apply('ar');
+  btn.addEventListener('click', () => {
+    const next = root.lang === 'ar' ? 'en' : 'ar';
+    apply(next);
+    try { history.replaceState(null, '', '#' + next); } catch (e) {}
+  });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if ((h === 'ar' || h === 'en') && h !== root.lang) apply(h); });
 }
 
 </script>
